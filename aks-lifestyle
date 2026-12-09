@@ -1,0 +1,310 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKS LIFESTYLE & SERVICES | AKS BLACK — Premium Taxi & Car Rentals</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Inter & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for AKS BLACK Luxury Dark-Gold Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        luxury: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        aks: {
+                            black: '#0B0B0D',
+                            dark: '#101014',
+                            card: '#141418',
+                            border: '#25252D',
+                            gold: '#D4AF37',
+                            goldLight: '#F5D061',
+                            goldDark: '#AA8622',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.18)',
+                        'gold-strong': '0 0 35px rgba(245, 208, 97, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Base & Luxury Scrollbar */
+        body {
+            background-color: #0B0B0D;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b2b34;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Subtle Luxury Grid Background */
+        .bg-luxury-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 55%, #B58D24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gold Button Gradient */
+        .btn-gold {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 60%, #B58D24 100%);
+            color: #0B0B0D;
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 0 24px rgba(245, 208, 97, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Animated Route Car */
+        @keyframes driveRoute {
+            0% { left: 8%; }
+            50% { left: 84%; }
+            100% { left: 8%; }
+        }
+        .animate-car {
+            animation: driveRoute 6s ease-in-out infinite;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: #25252D;
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F5D061;
+            cursor: pointer;
+            border: 2px solid #0B0B0D;
+            box-shadow: 0 0 10px rgba(245, 208, 97, 0.6);
+        }
+
+        /* Boarding Pass Cutout Effect */
+        .ticket-divider {
+            position: relative;
+            border-top: 2px dashed rgba(212, 175, 55, 0.35);
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            width: 22px;
+            height: 22px;
+            background-color: #0B0B0D;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        .ticket-divider::before { left: -34px; }
+        .ticket-divider::after { right: -34px; }
+
+        /* Toast Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideUpFade 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-aks-gold selection:text-black">
+
+    <!-- ==================== SHARED EXACT REAL-CAR SVG SILHOUETTE LIBRARY ==================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+        <defs>
+            <!-- Luxury Gold Stroke Gradient -->
+            <linearGradient id="aksGoldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f5d77f"/>
+                <stop offset="50%" stop-color="#e5bc4b"/>
+                <stop offset="100%" stop-color="#c99a2e"/>
+            </linearGradient>
+            <!-- Subtle Gold Underglow -->
+            <radialGradient id="aksUnderglow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(245, 215, 127, 0.25)"/>
+                <stop offset="100%" stop-color="rgba(245, 215, 127, 0)"/>
+            </radialGradient>
+
+            <!-- Reusable Realistic 5-Twin-Spoke Alloy Wheel (centered at 0,0, r=21) -->
+            <g id="aksAlloyWheel">
+                <circle cx="0" cy="0" r="21" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="2.6"/>
+                <circle cx="0" cy="0" r="14.5" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.3"/>
+                <circle cx="0" cy="0" r="4" fill="#1d1d24" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <!-- 5 Twin Spokes -->
+                <g stroke="url(#aksGoldStroke)" stroke-width="1.2" stroke-linecap="round">
+                    <line x1="-1.5" y1="-4" x2="-2.5" y2="-13.5"/><line x1="1.5" y1="-4" x2="2.5" y2="-13.5"/>
+                    <line x1="3.4" y1="-2.2" x2="12.2" y2="-6.5"/><line x1="4" y1="0.4" x2="13.5" y2="-1.8"/>
+                    <line x1="2.8" y1="2.8" x2="9.6" y2="10.2"/><line x1="0.8" y1="3.8" x2="5.4" y2="12.6"/>
+                    <line x1="-0.8" y1="3.8" x2="-5.4" y2="12.6"/><line x1="-2.8" y1="2.8" x2="-9.6" y2="10.2"/>
+                    <line x1="-4" y1="0.4" x2="-13.5" y2="-1.8"/><line x1="-3.4" y1="-2.2" x2="-12.2" y2="-6.5"/>
+                </g>
+            </g>
+
+            <!-- Reusable Bold 5-Spoke SUV Alloy Wheel (Scorpio Classic / Swift Turbine) -->
+            <g id="aksFiveSpokeWheel">
+                <circle cx="0" cy="0" r="21" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="2.6"/>
+                <circle cx="0" cy="0" r="14.5" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.3"/>
+                <circle cx="0" cy="0" r="4.2" fill="#1d1d24" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <g stroke="url(#aksGoldStroke)" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="0" y1="-4.5" x2="0" y2="-13.5"/>
+                    <line x1="4.2" y1="-1.4" x2="12.8" y2="-4.2"/>
+                    <line x1="2.6" y1="3.6" x2="7.9" y2="11"/>
+                    <line x1="-2.6" y1="3.6" x2="-7.9" y2="11"/>
+                    <line x1="-4.2" y1="-1.4" x2="-12.8" y2="-4.2"/>
+                </g>
+            </g>
+
+            <!-- Reusable Rugged 6-Hole Utility Wheel (Mahindra Bolero) -->
+            <g id="aksBoleroWheel">
+                <circle cx="0" cy="0" r="21" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="2.6"/>
+                <circle cx="0" cy="0" r="13.5" fill="#18181f" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <circle cx="0" cy="0" r="4.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <!-- 6 Rugged Rim Holes -->
+                <circle cx="0" cy="-9" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+                <circle cx="7.8" cy="-4.5" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+                <circle cx="7.8" cy="4.5" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+                <circle cx="0" cy="9" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+                <circle cx="-7.8" cy="4.5" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+                <circle cx="-7.8" cy="-4.5" r="2.2" fill="#0B0B0D" stroke="url(#aksGoldStroke)" stroke-width="1"/>
+            </g>
+
+            <!-- 1. INNOVA CRYSTA (Long Sleek MPV, Shark-Fin, Signature Upward Rear Quarter Window) -->
+            <symbol id="car-svg-innova" viewBox="0 0 360 150">
+                <ellipse cx="180" cy="133" rx="150" ry="7" fill="url(#aksUnderglow)"/>
+                <!-- Main Body Silhouette -->
+                <path d="M 32 104 L 28 84 L 34 64 L 46 39 L 38 35 L 54 33 C 96 27 166 27 204 34 L 260 61 L 318 68 C 330 70 335 79 336 90 L 334 106 L 318 112 L 304 112 A 25 25 0 0 0 254 112 L 114 112 A 25 25 0 0 0 64 112 L 42 110 Z"
+                      fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Shark-Fin Antenna -->
+                <path d="M 68 31 L 78 24 L 84 30" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Greenhouse Windows with Signature Upward-Angled Rear Quarter Window -->
+                <path d="M 55 43 L 106 38 L 104 61 L 78 61 Z" fill="rgba(255,255,255,0.06)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 112 38 L 172 37 L 172 62 L 110 61 Z" fill="rgba(255,255,255,0.06)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 178 37 C 198 38 226 48 248 62 L 178 62 Z" fill="rgba(255,255,255,0.06)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Door Cut Lines & Side Mirror -->
+                <path d="M 175 37 L 175 108 M 108 61 L 114 108 M 242 62 L 246 108" stroke="url(#aksGoldStroke)" stroke-width="1" stroke-opacity="0.55"/>
+                <path d="M 226 57 L 236 53 L 238 61 L 226 61 Z" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <!-- Door Handles & Sculpted Beltline -->
+                <line x1="118" y1="69" x2="132" y2="69" stroke="url(#aksGoldStroke)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="184" y1="69" x2="198" y2="69" stroke="url(#aksGoldStroke)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 46 74 L 254 74 L 298 78" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.1" stroke-opacity="0.5"/>
+                <!-- Swept-back Sharp Headlamp & Wrap-around Taillight -->
+                <path d="M 294 72 L 328 74 L 324 83 L 302 82 Z" fill="rgba(245,215,127,0.18)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <path d="M 33 65 L 48 67 L 44 80 L 30 78 Z" fill="rgba(239,68,68,0.22)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <!-- Alloy Wheels -->
+                <use href="#aksAlloyWheel" transform="translate(89, 111)"/>
+                <use href="#aksAlloyWheel" transform="translate(279, 111)"/>
+            </symbol>
+
+            <!-- 2. SCORPIO N (Real-World Tall Upright SUV, Signature Scorpion-Tail Beltline, Sculpted D-Pillar LED Tail Lamp) -->
+            <symbol id="car-svg-scorpion" viewBox="0 0 360 150">
+                <ellipse cx="180" cy="134" rx="152" ry="7" fill="url(#aksUnderglow)"/>
+                <!-- Shark-Fin Antenna & Prominent Roof Rails -->
+                <path d="M 65 28 L 74 22 L 80 28" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 84 26 L 198 26 C 204 26 208 29 212 31" fill="none" stroke="url(#aksGoldStroke)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="94" y1="26" x2="94" y2="30" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <line x1="194" y1="26" x2="194" y2="30" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <!-- Main Muscular Upright SUV Body with Flared Wheel Arches -->
+                <path d="M 38 106 L 34 94 L 38 66 L 48 40 L 42 33 L 58 30 L 204 30 C 218 31 232 42 248 56 L 316 61 C 328 63 335 72 336 86 L 334 104 L 318 110 L 304 110 A 26 26 0 0 0 250 110 L 116 110 A 26 26 0 0 0 62 110 L 44 109 Z"
+                      fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Muscular Wheel Arch Flares -->
+                <path d="M 56 108 A 31 31 0 0 1 122 108" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.6" stroke-opacity="0.75"/>
+                <path d="M 244 108 A 31 31 0 0 1 310 108" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.6" stroke-opacity="0.75"/>
+                <!-- Greenhouse Windows -->
+                <path d="M 60 39 L 106 38 L 104 59 L 64 58 C 57 57 55 48 60 39 Z" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 113 38 L 170 38 L 170 61 L 112 60 Z" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <path d="M 177 38 L 204 38 C 216 40 228 49 239 62 L 177 62 Z" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <!-- Signature Upward-Sweeping "Scorpion-Tail" Chrome/Gold Beltline -->
+                <path d="M 238 62 L 110 61 L 64 59 C 56 58 54 48 60 39 L 76 38" fill="none" stroke="#f5d77f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Door Cut Lines, Side Mirror & Door Handles -->
+                <path d="M 173 38 L 173 106 M 110 61 L 116 106 M 238 62 L 242 106" stroke="url(#aksGoldStroke)" stroke-width="1" stroke-opacity="0.55"/>
+                <path d="M 222 54 L 234 51 L 236 60 L 222 60 Z" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <line x1="118" y1="68" x2="132" y2="68" stroke="url(#aksGoldStroke)" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="182" y1="69" x2="196" y2="69" stroke="url(#aksGoldStroke)" stroke-width="2.3" stroke-linecap="round"/>
+                <!-- Sculpted Body Character Line & Silver/Gold Side Step Bar -->
+                <path d="M 48 73 L 114 75 L 244 75 L 312 72" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.1" stroke-opacity="0.55"/>
+                <path d="M 122 108 L 244 108 L 238 112 L 128 112 Z" fill="rgba(245,215,127,0.22)" stroke="url(#aksGoldStroke)" stroke-width="1.3"/>
+                <!-- Tall Vertical Sculpted LED Tail Lamp Wrapping onto D-Pillar -->
+                <path d="M 49 41 L 54 41 L 46 66 L 52 72 L 48 80 L 38 78 L 40 65 Z" fill="rgba(239,68,68,0.28)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Bold Front Headlamp & Fog Lamp Recess -->
+                <path d="M 306 65 L 331 68 L 328 78 L 310 76 Z" fill="rgba(245,215,127,0.22)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <rect x="322" y="84" width="10" height="11" rx="2" fill="rgba(245,215,127,0.12)" stroke="url(#aksGoldStroke)" stroke-width="1.2"/>
+                <!-- Detailed Split-Spoke SUV Alloy Wheels -->
+                <use href="#aksAlloyWheel" transform="translate(89, 110) scale(1.06)"/>
+                <use href="#aksAlloyWheel" transform="translate(277, 110) scale(1.06)"/>
+            </symbol>
+
+            <!-- 3. SCORPIO CLASSIC (Real-World Tall Boxy SUV, Whip Antenna, Ultra-Tall D-Pillar Tail Lamp, Lower Cladding) -->
+            <symbol id="car-svg-scorpioclassic" viewBox="0 0 360 150">
+                <ellipse cx="180" cy="134" rx="150" ry="7" fill="url(#aksUnderglow)"/>
+                <!-- Front-Mounted Whip Antenna & Long Roof Rails -->
+                <line x1="210" y1="29" x2="201" y2="14" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 60 25 L 182 25 C 188 25 192 28 195 30" fill="none" stroke="url(#aksGoldStroke)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="72" y1="25" x2="72" y2="30" stroke="url(#aksGoldStroke)" stroke-width="1.6"/>
+                <line x1="130" y1="25" x2="130" y2="30" stroke="url(#aksGoldStroke)" stroke-width="1.6"/>
+                <!-- Main Iconic Tall Boxy SUV Body with Protruding Rear Step Bumper & Subtle Hood Scoop -->
+                <path d="M 30 104 L 30 98 L 40 97 L 42 64 L 50 34 L 44 29 L 60 28 L 214 30 L 244 58 L 274 58 L 280 54 L 304 55 L 308 59 L 324 61 C 331 63 334 70 334 80 L 333 103 L 318 110 L 302 110 A 26 26 0 0 0 248 110 L 116 110 A 26 26 0 0 0 62 110 L 40 107 Z"
+                      fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Boxy Wheel Arch Flares -->
+                <path d="M 56 108 A 31 31 0 0 1 122 108" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.7" stroke-opacity="0.75"/>
+                <path d="M 242 108 A 31 31 0 0 1 308 108" fill="none" stroke="url(#aksGoldStroke)" stroke-width="1.7" stroke-opacity="0.75"/>
+                <!-- Classic Boxy 3-Window Greenhouse -->
+                <path d="M 60 36 L 110 36 L 108 61 L 58 61 Z" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="116" y="36" width="54" height="25" rx="1.5" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <path d="M 176 36 L 210 37 L 236 61 L 176 61 Z" fill="rgba(255,255,255,0.07)" stroke="url(#aksGoldStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Door Cuts, Side Mirror, Handles & Front Fender Vent Badge -->
+                <path d="M 173 36 L 173 107 M 114 61 L 118 107 M 236 61 L 240 107" stroke="url(#aksGoldStroke)" stroke-width="1" stroke-opacity="0.55"/>
+                <rect x="220" y="51" width="12" height="9" rx="2" fill="#141418" stroke="url(#aksGoldStroke)" stroke-width="1.5"/>
+                <line x1="120" y1="68" x2="134" y2="68" stroke="url(#aksGoldStroke)" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="182" y1="69" x2="196" y2="69" stroke="url(#aksGoldStroke)" stroke-width="2.3" stroke-linecap="round"/>
+                <polygon points="248,71 268,71 264,76 250,76" fill="rgba(245,215,127,0.22)" stroke="url(#aksGoldStroke)" stroke-width="1.2"/>
+                <!-- Chunky Lower Door Cladding Panels & Black Side Footstep -->
+                <rect x="122" y="94" width="48" height="8" rx="1.5" fill="rgba(245,215,127,0.14)" stroke="url(#aksGoldStroke)" stroke-width="1.3"/>
+                <rect x="176" y="94" width="56" height="8" rx="1.5" fill="rgba(245,215,127,0.14)" stroke="url(#aksGoldStroke)" stroke-width="1.3"/>
+                <rect x="118" y="109" width="126" height="5" rx="1.5" fill="#1d1d24" stroke="url(#aksGoldStroke)" stroke-width="1.4"/>
+                <!-- Signature Ultra-Tall Stacked Vertical D-Pillar Tail Lamp -->
+                <path d="M 51 35 L 56 35 L 51 64 L 54 71 L 50 81 L 42 81 L 43 65
